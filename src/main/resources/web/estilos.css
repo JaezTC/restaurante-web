@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f4f1; color: #222; }
+header { background: #7a2e1d; color: #fff; padding: 1rem 2rem; }
+header h1, header p { margin: 0; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; padding: 1rem; }
+section { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 4px #0002; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+label { display: block; margin-bottom: .6rem; }
+input, select { display: block; width: 100%; padding: .4rem; font: inherit; }
+.fila { display: grid; grid-template-columns: 1fr 2fr; gap: .8rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .3rem; border-bottom: 1px solid #ddd; }
+td input { width: 5rem; }
+.total { font-size: 1.1rem; }
+button { background: #7a2e1d; color: #fff; border: 0; border-radius: 5px; padding: .6rem 1.2rem; font: inherit; cursor: pointer; }
+#mensaje { margin: 1rem 1rem 0; padding: .7rem 1rem; border-radius: 5px; }
+#mensaje.ok { background: #e2f2e2; }
+#mensaje.error { background: #fbe0dd; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; border-top: 2px dashed #999; padding-top: .8rem; }
+dd { margin: 0; text-align: right; }
