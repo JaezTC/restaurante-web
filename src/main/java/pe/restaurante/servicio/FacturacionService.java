@@ -53,7 +53,11 @@ public class FacturacionService {
         return emitir(idPedido, TipoComprobante.FACTURA, documento, nombre);
     }
 
-    private Comprobante emitir(long idPedido, TipoComprobante tipo, String documento, String nombre) {
+    /**
+     * Sincronizado: verificar el pago, tomar el correlativo y guardar deben ser una sola operación;
+     * si no, dos cajas a la vez obtienen el mismo número (caso CP16).
+     */
+    private synchronized Comprobante emitir(long idPedido, TipoComprobante tipo, String documento, String nombre) {
         Pedido pedido = buscarPedidoPorCobrar(idPedido);
         DesgloseImporte importes = CalculadoraImportes.desglosarIgv(pedido.getTotal());
         Comprobante comprobante = new Comprobante(null, idPedido, tipo, generarNumero(tipo),
