@@ -14,7 +14,7 @@ import java.sql.Statement;
  */
 public class ConexionBD {
 
-    public static final String URL_POR_DEFECTO = "jdbc:h2:./datos/restaurante;AUTO_SERVER=TRUE";
+    public static final String URL_POR_DEFECTO = "jdbc:h2:./datos/restaurante;DB_CLOSE_DELAY=-1";
     private static final String SCRIPT_ESQUEMA = "/schema.sql";
 
     private final String url;

@@ -26,6 +26,8 @@ public final class ServidorWeb {
     }
 
     public static void main(String[] args) throws IOException {
+        // Evita la espera de ~40 ms por respuesta (algoritmo de Nagle) del servidor HTTP del JDK.
+        System.setProperty("sun.net.httpserver.nodelay", "true");
         // Sin HOST solo escucha en el propio equipo; en el contenedor se define HOST para publicar el puerto.
         String host = System.getenv("HOST");
         int puerto = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
