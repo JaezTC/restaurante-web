@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurante · Pedidos y Facturación</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header><h1>Restaurante</h1><p>Registro de pedidos y facturación</p></header>
+  <p id="mensaje" role="status" hidden></p>
+  <main>
+    <section>
+      <h2>Nuevo pedido</h2>
+      <form id="form-pedido">
+        <div class="fila">
+          <label>Mesa <input id="mesa" type="number" min="1" value="1" required></label>
+          <label>Camarero <select id="camarero"></select></label>
+        </div>
+        <table>
+          <thead><tr><th>Plato</th><th>Precio</th><th>Cantidad</th></tr></thead>
+          <tbody id="carta"></tbody>
+        </table>
+        <p class="total">Presupuesto inicial: <strong id="presupuesto">S/ 0.00</strong></p>
+        <button type="submit">Registrar pedido</button>
+      </form>
+    </section>
+    <section>
+      <h2>Facturación</h2>
+      <form id="form-comprobante">
+        <label>Pedido pendiente <select id="pendiente"></select></label>
+        <label>Tipo
+          <select id="tipo"><option value="BOLETA">Boleta</option><option value="FACTURA">Factura</option></select>
+        </label>
+        <label>DNI / RUC <input id="documento" inputmode="numeric" maxlength="11"></label>
+        <label>Razón social (factura) <input id="razon" maxlength="150"></label>
+        <button type="submit">Emitir comprobante</button>
+      </form>
+      <dl id="comprobante" hidden></dl>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
